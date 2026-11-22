@@ -8,7 +8,7 @@ tags:
 abbrlink: hello-blog
 ---
 
-这个博客的内容全部存放在 GitHub 仓库里，每次 push 到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages。主题是 [Retypeset](https://github.com/radishzzz/astro-theme-retypeset)，暗色模式下的星空背景移植自 [Vibe-UI](https://github.com/continue33/Vibe-UI) 的 constellation-field 组件。
+这个博客的内容全部存放在 GitHub 仓库里，每次 push 到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages。主题是 [Retypeset](https://github.com/radishzzz/astro-theme-retypeset)，暗色模式下的双色星空背景是自己写的 WebGL2 着色器，右侧的星形按钮可以换一片天空。
 
 ## 写一篇新文章
 
