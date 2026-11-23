@@ -1,7 +1,7 @@
 ---
 // Two-tone starfield background (src/scripts/sky). Dark mode only.
 // The canvas persists across ClientRouter navigations; the palette is
-// remembered in localStorage, and #sky-button (in Button.astro) changes it.
+// picked at random on each visit, and #sky-button (in Button.astro) changes it.
 ---
 
 <canvas
@@ -37,14 +37,16 @@ const KEY = 'sky-palette'
 let sky: SkyHandle | null = null
 
 function initial(): SkyPalette {
+  // Every fresh visit gets a random preset, never the one shown last time.
+  let lastName = ''
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-    if (saved && Array.isArray(saved.haze) && saved.haze.length === 2)
-      return saved
+    lastName = JSON.parse(localStorage.getItem(KEY) ?? 'null')?.name ?? ''
   }
   catch {}
-  // No choice yet: a different preset each day.
-  return PRESETS[Math.floor(Date.now() / 86400000) % PRESETS.length]
+  const pool = PRESETS.filter(x => x.name !== lastName)
+  const p = pool[Math.floor(Math.random() * pool.length)]
+  localStorage.setItem(KEY, JSON.stringify(p))
+  return p
 }
 
 let current = initial()
